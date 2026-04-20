@@ -1,0 +1,44 @@
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: todo_database
+    env_file: .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASS}
+      
+
+  # Backend (Django)
+  backend:
+    build: ./backend
+    container_name: todo_backend
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
+      - DEBUG=${DEBUG}
+      - DATABASE_URL=postgres://${DB_USER}:${DB_PASS}@${DB_HOST}:${DB_PORT}/${DB_NAME}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS}
+      - DOCKER_CONTAINER=1
+    depends_on:
+      - database
+
+  # Frontend (Vue)
+  frontend:
+    build: ./frontend
+    container_name: todo_frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

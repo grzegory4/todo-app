@@ -1,0 +1,30 @@
+# Git
+.git
+.gitignore
+
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/*.pyd
+.venv/
+venv/
+ENV/
+db.sqlite3
+
+# Node.js
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+/frontend/dist/
+
+# Enviroments and secrets
+.env
+.dockerignore
+Dockerfile
+docker-compose.yml
+
+# IDE and system
+.vscode/
+.idea/
+.DS_Store

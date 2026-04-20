@@ -1,0 +1,12 @@
+# Web Framework
+django>=4.2,<5.0
+# REST API
+djangorestframework>=3.14.0
+# CORS (Cross-Origin Resource Sharing)
+django-cors-headers>=4.0.0
+# PostgreSQL database adapter
+psycopg2-binary>=2.9.6
+# Pythona production server
+gunicorn>=21.2.0
+# Support for environment variables
+django-environ>=0.11.0
